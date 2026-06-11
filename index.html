@@ -3,81 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Calculadora Retención en la Fuente 2026 – Colombia</title>
+  <title>Calculadora Retención en la Fuente 2026 – COOBELMIRA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     body { font-family: 'Inter', sans-serif; }
-    .gradient-header { background: linear-gradient(135deg, #0f4c75 0%, #1b6ca8 50%, #0e9f6e 100%); }
+    .gradient-header { background: linear-gradient(135deg, #0a2e0a 0%, #1a5c1a 55%, #2d8a2d 100%); }
     .card-glass { background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); }
     .input-modern { transition: all 0.2s ease; border: 1.5px solid #e2e8f0; }
-    .input-modern:focus { border-color: #0e9f6e; box-shadow: 0 0 0 3px rgba(14,159,110,0.12); outline: none; }
-    .select-modern { transition: all 0.2s ease; border: 1.5px solid #e2e8f0; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; padding-right: 36px; }
-    .select-modern:focus { border-color: #1b6ca8; box-shadow: 0 0 0 3px rgba(27,108,168,0.12); outline: none; }
-    .btn-add { background: linear-gradient(135deg, #0e9f6e, #057a55); transition: all 0.2s; }
-    .btn-add:hover { background: linear-gradient(135deg, #057a55, #046c4e); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(14,159,110,0.35); }
+    .input-modern:focus { border-color: #2d8a2d; box-shadow: 0 0 0 3px rgba(45,138,45,0.12); outline: none; }
+    .select-modern { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; padding-right: 36px; }
+    .select-modern:focus { border-color: #2d8a2d; box-shadow: 0 0 0 3px rgba(45,138,45,0.12); outline: none; }
+    .btn-add { background: linear-gradient(135deg, #2d8a2d, #1a5c1a); transition: all 0.2s; }
+    .btn-add:hover { background: linear-gradient(135deg, #1a5c1a, #0a2e0a); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(45,138,45,0.4); }
     .btn-clear { background: linear-gradient(135deg, #e53e3e, #c53030); transition: all 0.2s; }
     .btn-clear:hover { background: linear-gradient(135deg, #c53030, #9b2c2c); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(229,62,62,0.35); }
     .btn-delete { transition: all 0.2s; }
     .btn-delete:hover { transform: scale(1.15); }
-    .row-ok { border-left: 3px solid #0e9f6e; }
+    .row-ok { border-left: 3px solid #2d8a2d; }
     .row-na { border-left: 3px solid #cbd5e0; background: #f8fafc; }
     .tag-aplica { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #065f46; }
     .tag-noaplica { background: #edf2f7; color: #718096; }
-    .summary-card { border-top: 3px solid #0f4c75; }
-    .summary-net { border-top: 3px solid #0e9f6e; }
+    .summary-bruto { border-top: 3px solid #1a5c1a; }
+    .summary-ret   { border-top: 3px solid #d97706; }
+    .summary-net   { border-top: 3px solid #2d8a2d; }
     .fade-in { animation: fadeIn 0.35s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
     .table-scroll { overflow-x: auto; }
-    ::-webkit-scrollbar { height: 5px; width: 5px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 10px; }
-    .uvt-badge { background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #1e40af; }
+    ::-webkit-scrollbar { height:5px; width:5px; }
+    ::-webkit-scrollbar-track { background:#f1f5f9; }
+    ::-webkit-scrollbar-thumb { background:#cbd5e0; border-radius:10px; }
+    .uvt-badge { background: rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.3); }
+    .divider-line { border-left:1px solid rgba(255,255,255,0.25); height:52px; }
+    .logo-img { height:52px; width:auto; object-fit:contain; }
+    @media(max-width:640px){ .logo-img { height:40px; } .divider-line { display:none; } }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-emerald-50">
+<body class="min-h-screen bg-gradient-to-br from-slate-100 via-green-50 to-emerald-50">
 
   <!-- HEADER -->
   <header class="gradient-header shadow-2xl">
-    <div class="max-w-7xl mx-auto px-4 py-6 sm:py-8">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2 mb-1">
-            <span class="text-emerald-300 text-2xl">🧾</span>
-            <span class="text-white/60 text-xs font-medium uppercase tracking-widest">Herramienta Tributaria</span>
+    <div class="max-w-7xl mx-auto px-4 py-5 sm:py-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+        <div class="flex items-center gap-4">
+          <!-- Logo sobre fondo blanco redondeado para legibilidad -->
+          <div class="bg-white rounded-xl px-3 py-2 shadow-lg flex-shrink-0">
+            <img src="data:image/jpeg;base64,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"
+                 alt="Logo COOBELMIRA"
+                 title="Cooperativa COOBELMIRA – Uso exclusivo interno"
+                 class="logo-img"
+                 draggable="false"
+                 oncontextmenu="return false"/>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
-            Calculadora de Retención en la Fuente
-          </h1>
-          <p class="text-blue-200 text-sm mt-1 font-light">Multi-Ítem · Colombia · Año Fiscal 2026</p>
+          <div class="divider-line"></div>
+          <div>
+            <p class="text-green-300/80 text-xs font-medium uppercase tracking-widest mb-0.5">Herramienta Tributaria Interna</p>
+            <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">Calculadora de Retención en la Fuente</h1>
+            <p class="text-green-300 text-xs mt-0.5 font-light">Multi-Ítem · Colombia · Año Fiscal 2026</p>
+          </div>
         </div>
-        <div class="flex flex-col items-start sm:items-end gap-1">
-          <span class="uvt-badge px-3 py-1.5 rounded-full text-xs font-semibold shadow">
-            UVT 2026 = $52.374
-          </span>
-          <span class="text-white/50 text-xs">Decreto / Resolución DIAN 2026</span>
+
+        <div class="flex flex-col items-start sm:items-end gap-1.5">
+          <span class="uvt-badge px-3 py-1.5 rounded-full text-xs font-semibold">UVT 2026 = $52.374</span>
+          <span class="text-green-400/60 text-xs">Resolución DIAN · Año gravable 2026</span>
         </div>
+
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-8 space-y-6">
 
-    <!-- FORMULARIO DE INGRESO -->
+    <!-- FORMULARIO -->
     <section class="card-glass rounded-2xl shadow-xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+        <span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span>
         <h2 class="font-semibold text-slate-700 text-sm uppercase tracking-wide">Agregar ítem</h2>
       </div>
       <div class="p-5">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
-
-          <div class="lg:col-span-1">
+          <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Descripción</label>
             <input id="inp-desc" type="text" placeholder="Ej: Servicio de auditoría"
               class="input-modern w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-700 bg-slate-50 placeholder-slate-300"/>
           </div>
-
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Valor Base (antes IVA)</label>
             <div class="relative">
@@ -86,14 +96,12 @@
                 class="input-modern w-full rounded-xl pl-7 pr-3.5 py-2.5 text-sm text-slate-700 bg-slate-50 placeholder-slate-300"/>
             </div>
           </div>
-
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Concepto / Actividad</label>
             <select id="inp-concepto" class="select-modern input-modern w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-700 bg-slate-50">
               <option value="" disabled selected>Seleccione concepto…</option>
             </select>
           </div>
-
           <div>
             <button onclick="agregarItem()" class="btn-add w-full text-white font-semibold rounded-xl px-4 py-2.5 text-sm flex items-center justify-center gap-2 shadow-md">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
@@ -105,20 +113,19 @@
       </div>
     </section>
 
-    <!-- TABLA DE ÍTEMS -->
+    <!-- TABLA -->
     <section class="card-glass rounded-2xl shadow-xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-blue-400 inline-block"></span>
           <h2 class="font-semibold text-slate-700 text-sm uppercase tracking-wide">Ítems registrados</h2>
-          <span id="contador" class="ml-1 bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          <span id="contador" class="ml-1 bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
         </div>
         <button onclick="limpiarTabla()" class="btn-clear text-white text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 shadow">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           Limpiar todo
         </button>
       </div>
-
       <div class="table-scroll">
         <table class="w-full text-sm" style="min-width:780px">
           <thead>
@@ -133,13 +140,9 @@
               <th class="px-4 py-3 w-10"></th>
             </tr>
           </thead>
-          <tbody id="tabla-body">
-            <!-- filas dinámicas -->
-          </tbody>
+          <tbody id="tabla-body"></tbody>
         </table>
       </div>
-
-      <!-- Estado vacío -->
       <div id="estado-vacio" class="flex flex-col items-center justify-center py-16 text-slate-300">
         <svg class="w-14 h-14 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
@@ -149,30 +152,26 @@
       </div>
     </section>
 
-    <!-- RESUMEN TOTALIZADOR -->
+    <!-- RESUMEN -->
     <section id="resumen" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 fade-in">
-
-      <div class="card-glass rounded-2xl shadow-lg p-5 summary-card">
+      <div class="card-glass rounded-2xl shadow-lg p-5 summary-bruto">
         <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Total Bruto</p>
         <p id="res-bruto" class="text-2xl font-bold text-slate-700">$0</p>
         <p class="text-xs text-slate-400 mt-1">Suma de valores base ingresados</p>
       </div>
-
-      <div class="card-glass rounded-2xl shadow-lg p-5 border-t-[3px] border-amber-400">
+      <div class="card-glass rounded-2xl shadow-lg p-5 summary-ret">
         <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Total Retenciones</p>
         <p id="res-retencion" class="text-2xl font-bold text-amber-600">$0</p>
         <p class="text-xs text-slate-400 mt-1">Retenciones aplicadas (suma)</p>
       </div>
-
       <div class="card-glass rounded-2xl shadow-lg p-5 summary-net">
         <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Total Neto a Pagar</p>
-        <p id="res-neto" class="text-2xl font-bold text-emerald-600">$0</p>
+        <p id="res-neto" class="text-2xl font-bold text-green-700">$0</p>
         <p class="text-xs text-slate-400 mt-1">Bruto menos retenciones deducidas</p>
       </div>
-
     </section>
 
-    <!-- INFO CONCEPTOS -->
+    <!-- TABLA REFERENCIA -->
     <section class="card-glass rounded-2xl shadow-xl overflow-hidden">
       <button onclick="toggleInfo()" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
         <div class="flex items-center gap-2">
@@ -196,201 +195,118 @@
       </div>
     </section>
 
-    <footer class="text-center text-xs text-slate-400 pb-6">
-      Calculadora de uso referencial · Valores basados en UVT 2026 ($52.374) · Verifique con su asesor tributario
+    <footer class="text-center text-xs text-slate-400 pb-6 space-y-1">
+      <p>Herramienta de uso <strong class="text-green-700">exclusivo e interno de COOBELMIRA</strong> · Prohibida su distribución externa</p>
+      <p>Valores basados en UVT 2026 ($52.374) · Verifique con el área contable o su asesor tributario</p>
     </footer>
   </main>
 
 <script>
-  // ─── BASE DE DATOS DE CONCEPTOS 2026 ─────────────────────────────────────
-  const UVT = 52374;
   const conceptos = [
-    { id: 'c1',  label: 'Compras generales (Declarantes)',              uvtMin: 27, baseMin: 27 * UVT, tarifa: 2.5  },
-    { id: 'c2',  label: 'Compras generales (No Declarantes)',           uvtMin: 27, baseMin: 27 * UVT, tarifa: 3.5  },
-    { id: 'c3',  label: 'Servicios generales (Declarantes)',            uvtMin: 4,  baseMin: 4  * UVT, tarifa: 4.0  },
-    { id: 'c4',  label: 'Servicios generales (No Declarantes)',         uvtMin: 4,  baseMin: 4  * UVT, tarifa: 6.0  },
-    { id: 'c5',  label: 'Honorarios y Comisiones (Pers. Jurídica)',     uvtMin: 0,  baseMin: 0,         tarifa: 11.0 },
-    { id: 'c6',  label: 'Honorarios y Comisiones (Pers. Nat. Decl.)',  uvtMin: 0,  baseMin: 0,         tarifa: 11.0 },
-    { id: 'c7',  label: 'Honorarios y Comisiones (Pers. Nat. No Decl.)',uvtMin: 0, baseMin: 0,         tarifa: 10.0 },
-    { id: 'c8',  label: 'Arrendamiento Bienes Inmuebles',               uvtMin: 27, baseMin: 27 * UVT, tarifa: 3.5  },
-    { id: 'c9',  label: 'Arrendamiento Bienes Muebles',                 uvtMin: 0,  baseMin: 0,         tarifa: 4.0  },
-    { id: 'c10', label: 'Transporte de Carga',                          uvtMin: 4,  baseMin: 4  * UVT, tarifa: 1.0  },
-    { id: 'c11', label: 'Transporte de Pasajeros',                      uvtMin: 27, baseMin: 27 * UVT, tarifa: 3.5  },
+    { id:'c1',  label:'Compras generales (Declarantes)',                uvtMin:27, baseMin:27*52374, tarifa:2.5  },
+    { id:'c2',  label:'Compras generales (No Declarantes)',             uvtMin:27, baseMin:27*52374, tarifa:3.5  },
+    { id:'c3',  label:'Servicios generales (Declarantes)',              uvtMin:4,  baseMin:4*52374,  tarifa:4.0  },
+    { id:'c4',  label:'Servicios generales (No Declarantes)',           uvtMin:4,  baseMin:4*52374,  tarifa:6.0  },
+    { id:'c5',  label:'Honorarios y Comisiones (Pers. Jurídica)',       uvtMin:0,  baseMin:0,        tarifa:11.0 },
+    { id:'c6',  label:'Honorarios y Comisiones (Pers. Nat. Decl.)',    uvtMin:0,  baseMin:0,        tarifa:11.0 },
+    { id:'c7',  label:'Honorarios y Comisiones (Pers. Nat. No Decl.)', uvtMin:0,  baseMin:0,        tarifa:10.0 },
+    { id:'c8',  label:'Arrendamiento Bienes Inmuebles',                 uvtMin:27, baseMin:27*52374, tarifa:3.5  },
+    { id:'c9',  label:'Arrendamiento Bienes Muebles',                   uvtMin:0,  baseMin:0,        tarifa:4.0  },
+    { id:'c10', label:'Transporte de Carga',                            uvtMin:4,  baseMin:4*52374,  tarifa:1.0  },
+    { id:'c11', label:'Transporte de Pasajeros',                        uvtMin:27, baseMin:27*52374, tarifa:3.5  },
   ];
 
-  let items = [];
-  let nextId = 1;
+  let items = [], nextId = 1;
+  const fmtCOP = v => '$' + Math.round(v).toLocaleString('es-CO');
+  const parseMoney = s => parseInt(s.replace(/[^0-9]/g,'') || '0', 10);
 
-  // ─── HELPERS ──────────────────────────────────────────────────────────────
-  const fmtCOP = v => {
-    const n = Math.round(v);
-    return '$' + n.toLocaleString('es-CO');
-  };
-
-  const parseMoney = str => {
-    const clean = str.replace(/[^0-9]/g, '');
-    return parseInt(clean || '0', 10);
-  };
-
-  const formatInput = input => {
-    const raw = parseMoney(input.value);
-    input.value = raw === 0 ? '' : raw.toLocaleString('es-CO');
-  };
-
-  // ─── POBLAR SELECT ────────────────────────────────────────────────────────
   const sel = document.getElementById('inp-concepto');
-  conceptos.forEach(c => {
-    const opt = document.createElement('option');
-    opt.value = c.id;
-    opt.textContent = c.label;
-    sel.appendChild(opt);
-  });
+  conceptos.forEach(c => { const o = document.createElement('option'); o.value=c.id; o.textContent=c.label; sel.appendChild(o); });
 
-  // ─── POBLAR TABLA INFO ────────────────────────────────────────────────────
   const infoBody = document.getElementById('info-body');
   conceptos.forEach(c => {
     const tr = document.createElement('tr');
     tr.className = 'hover:bg-slate-50';
-    tr.innerHTML = `
-      <td class="px-4 py-2.5 text-slate-600">${c.label}</td>
-      <td class="px-4 py-2.5 text-center text-slate-500">${c.uvtMin === 0 ? '—' : c.uvtMin + ' UVT'}</td>
-      <td class="px-4 py-2.5 text-right text-slate-600 font-medium">${c.baseMin === 0 ? '—' : fmtCOP(c.baseMin)}</td>
-      <td class="px-4 py-2.5 text-center font-semibold text-blue-700">${c.tarifa.toFixed(1)}%</td>
-    `;
+    tr.innerHTML = `<td class="px-4 py-2.5 text-slate-600">${c.label}</td><td class="px-4 py-2.5 text-center text-slate-500">${c.uvtMin===0?'—':c.uvtMin+' UVT'}</td><td class="px-4 py-2.5 text-right text-slate-600 font-medium">${c.baseMin===0?'—':fmtCOP(c.baseMin)}</td><td class="px-4 py-2.5 text-center font-semibold text-green-700">${c.tarifa.toFixed(1)}%</td>`;
     infoBody.appendChild(tr);
   });
 
-  // ─── EVENTOS DE INPUT ─────────────────────────────────────────────────────
-  document.getElementById('inp-valor').addEventListener('input', function() { formatInput(this); });
-  document.getElementById('inp-valor').addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') agregarItem();
+  document.getElementById('inp-valor').addEventListener('input', function() {
+    const raw = parseMoney(this.value);
+    this.value = raw === 0 ? '' : raw.toLocaleString('es-CO');
   });
-  document.getElementById('inp-desc').addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') agregarItem();
-  });
+  document.getElementById('inp-valor').addEventListener('keydown', e => { if(e.key==='Enter') agregarItem(); });
+  document.getElementById('inp-desc').addEventListener('keydown', e => { if(e.key==='Enter') agregarItem(); });
 
-  // ─── AGREGAR ÍTEM ─────────────────────────────────────────────────────────
   function agregarItem() {
     const desc = document.getElementById('inp-desc').value.trim();
     const valorRaw = parseMoney(document.getElementById('inp-valor').value);
-    const conceptoId = document.getElementById('inp-concepto').value;
+    const cid = document.getElementById('inp-concepto').value;
     const errEl = document.getElementById('form-error');
-
-    if (!desc || valorRaw <= 0 || !conceptoId) {
-      errEl.classList.remove('hidden');
-      setTimeout(() => errEl.classList.add('hidden'), 3500);
-      return;
-    }
+    if (!desc || valorRaw <= 0 || !cid) { errEl.classList.remove('hidden'); setTimeout(()=>errEl.classList.add('hidden'),3500); return; }
     errEl.classList.add('hidden');
-
-    const concepto = conceptos.find(c => c.id === conceptoId);
+    const concepto = conceptos.find(c => c.id === cid);
     const aplica = valorRaw >= concepto.baseMin;
     const retencion = aplica ? Math.round(valorRaw * concepto.tarifa / 100) : 0;
-
-    items.push({ id: nextId++, desc, valor: valorRaw, concepto, aplica, retencion });
-
-    // Reset form
+    items.push({ id:nextId++, desc, valor:valorRaw, concepto, aplica, retencion });
     document.getElementById('inp-desc').value = '';
     document.getElementById('inp-valor').value = '';
     document.getElementById('inp-concepto').value = '';
-
     renderTabla();
     document.getElementById('inp-desc').focus();
   }
 
-  // ─── ELIMINAR ÍTEM ────────────────────────────────────────────────────────
-  function eliminarItem(id) {
-    items = items.filter(i => i.id !== id);
-    renderTabla();
-  }
+  function eliminarItem(id) { items = items.filter(i=>i.id!==id); renderTabla(); }
 
-  // ─── LIMPIAR TODO ─────────────────────────────────────────────────────────
   function limpiarTabla() {
-    if (items.length === 0) return;
+    if (!items.length) return;
     if (!confirm('¿Deseas eliminar todos los ítems registrados?')) return;
-    items = [];
-    nextId = 1;
-    renderTabla();
+    items=[]; nextId=1; renderTabla();
   }
 
-  // ─── RENDER ───────────────────────────────────────────────────────────────
   function renderTabla() {
     const tbody = document.getElementById('tabla-body');
     const vacio = document.getElementById('estado-vacio');
     const resumen = document.getElementById('resumen');
-    const contador = document.getElementById('contador');
-
+    document.getElementById('contador').textContent = items.length;
     tbody.innerHTML = '';
-    contador.textContent = items.length;
-
-    if (items.length === 0) {
-      vacio.classList.remove('hidden');
-      resumen.classList.add('hidden');
-      return;
-    }
-
-    vacio.classList.add('hidden');
-    resumen.classList.remove('hidden');
-
-    let totalBruto = 0, totalRet = 0;
-
+    if (!items.length) { vacio.classList.remove('hidden'); resumen.classList.add('hidden'); return; }
+    vacio.classList.add('hidden'); resumen.classList.remove('hidden');
+    let totalBruto=0, totalRet=0;
     items.forEach((item, idx) => {
-      totalBruto += item.valor;
-      totalRet += item.retencion;
-
+      totalBruto += item.valor; totalRet += item.retencion;
       const tr = document.createElement('tr');
-      tr.className = `fade-in border-b border-slate-100 ${item.aplica ? 'row-ok' : 'row-na'}`;
-
+      tr.className = `fade-in border-b border-slate-100 ${item.aplica?'row-ok':'row-na'}`;
       const tagHtml = item.aplica
         ? `<span class="tag-aplica text-xs font-semibold px-2 py-0.5 rounded-full">✓ Aplica</span>`
         : `<span class="tag-noaplica text-xs font-medium px-2 py-0.5 rounded-full">No aplica · base insuficiente</span>`;
-
       const retHtml = item.aplica
         ? `<span class="font-semibold text-amber-600">${fmtCOP(item.retencion)}</span>`
         : `<span class="text-slate-300 text-xs">$0</span>`;
-
       tr.innerHTML = `
         <td class="px-4 py-3 text-slate-400 text-xs font-mono">${String(idx+1).padStart(2,'0')}</td>
         <td class="px-4 py-3 text-slate-700 font-medium max-w-[160px] truncate" title="${item.desc}">${item.desc}</td>
         <td class="px-4 py-3 text-right text-slate-600 font-medium tabular-nums">${fmtCOP(item.valor)}</td>
-        <td class="px-4 py-3 text-slate-500 text-xs max-w-[180px]">
-          <span title="${item.concepto.label}" class="line-clamp-2 leading-tight">${item.concepto.label}</span>
-        </td>
-        <td class="px-4 py-3 text-center">
-          <span class="inline-block bg-blue-50 text-blue-700 font-bold text-xs px-2 py-0.5 rounded-full">${item.concepto.tarifa.toFixed(1)}%</span>
-        </td>
+        <td class="px-4 py-3 text-slate-500 text-xs max-w-[180px]"><span title="${item.concepto.label}">${item.concepto.label}</span></td>
+        <td class="px-4 py-3 text-center"><span class="inline-block bg-green-50 text-green-700 font-bold text-xs px-2 py-0.5 rounded-full">${item.concepto.tarifa.toFixed(1)}%</span></td>
         <td class="px-4 py-3 text-right tabular-nums">${retHtml}</td>
         <td class="px-4 py-3 text-center">${tagHtml}</td>
         <td class="px-4 py-3 text-center">
           <button onclick="eliminarItem(${item.id})" class="btn-delete text-slate-300 hover:text-red-400 p-1 rounded-lg hover:bg-red-50" title="Eliminar ítem">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
-        </td>
-      `;
+        </td>`;
       tbody.appendChild(tr);
     });
-
-    // Fila de totales en tabla
     const trTot = document.createElement('tr');
-    trTot.className = 'bg-slate-50 font-semibold';
-    trTot.innerHTML = `
-      <td colspan="2" class="px-4 py-3 text-right text-slate-500 text-xs uppercase tracking-wide">Totales</td>
-      <td class="px-4 py-3 text-right text-slate-700 tabular-nums">${fmtCOP(totalBruto)}</td>
-      <td colspan="2" class="px-4 py-3"></td>
-      <td class="px-4 py-3 text-right text-amber-600 tabular-nums">${fmtCOP(totalRet)}</td>
-      <td colspan="2" class="px-4 py-3"></td>
-    `;
+    trTot.className = 'bg-green-50 font-semibold border-t-2 border-green-200';
+    trTot.innerHTML = `<td colspan="2" class="px-4 py-3 text-right text-slate-500 text-xs uppercase tracking-wide">Totales</td><td class="px-4 py-3 text-right text-slate-700 tabular-nums">${fmtCOP(totalBruto)}</td><td colspan="2"></td><td class="px-4 py-3 text-right text-amber-600 tabular-nums">${fmtCOP(totalRet)}</td><td colspan="2"></td>`;
     tbody.appendChild(trTot);
-
-    // Actualizar tarjetas resumen
     document.getElementById('res-bruto').textContent = fmtCOP(totalBruto);
     document.getElementById('res-retencion').textContent = fmtCOP(totalRet);
     document.getElementById('res-neto').textContent = fmtCOP(totalBruto - totalRet);
   }
 
-  // ─── TOGGLE INFO ──────────────────────────────────────────────────────────
   function toggleInfo() {
     const panel = document.getElementById('info-panel');
     const arrow = document.getElementById('info-arrow');
@@ -398,7 +314,6 @@
     arrow.style.transform = panel.classList.contains('hidden') ? '' : 'rotate(180deg)';
   }
 
-  // Render inicial
   renderTabla();
 </script>
 </body>
