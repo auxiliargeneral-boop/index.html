@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora Retención en la Fuente 2026 – Colombia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-header { background: linear-gradient(135deg, #0f4c75 0%, #1b6ca8 50%, #0e9f6e 100%); }
+    .card-glass { background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); }
+    .input-modern { transition: all 0.2s ease; border: 1.5px solid #e2e8f0; }
+    .input-modern:focus { border-color: #0e9f6e; box-shadow: 0 0 0 3px rgba(14,159,110,0.12); outline: none; }
+    .select-modern { transition: all 0.2s ease; border: 1.5px solid #e2e8f0; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; padding-right: 36px; }
+    .select-modern:focus { border-color: #1b6ca8; box-shadow: 0 0 0 3px rgba(27,108,168,0.12); outline: none; }
+    .btn-add { background: linear-gradient(135deg, #0e9f6e, #057a55); transition: all 0.2s; }
+    .btn-add:hover { background: linear-gradient(135deg, #057a55, #046c4e); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(14,159,110,0.35); }
+    .btn-clear { background: linear-gradient(135deg, #e53e3e, #c53030); transition: all 0.2s; }
+    .btn-clear:hover { background: linear-gradient(135deg, #c53030, #9b2c2c); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(229,62,62,0.35); }
+    .btn-delete { transition: all 0.2s; }
+    .btn-delete:hover { transform: scale(1.15); }
+    .row-ok { border-left: 3px solid #0e9f6e; }
+    .row-na { border-left: 3px solid #cbd5e0; background: #f8fafc; }
+    .tag-aplica { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #065f46; }
+    .tag-noaplica { background: #edf2f7; color: #718096; }
+    .summary-card { border-top: 3px solid #0f4c75; }
+    .summary-net { border-top: 3px solid #0e9f6e; }
+    .fade-in { animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .table-scroll { overflow-x: auto; }
+    ::-webkit-scrollbar { height: 5px; width: 5px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 10px; }
+    .uvt-badge { background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #1e40af; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-emerald-50">
+
+  <!-- HEADER -->
+  <header class="gradient-header shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-emerald-300 text-2xl">🧾</span>
+            <span class="text-white/60 text-xs font-medium uppercase tracking-widest">Herramienta Tributaria</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
+            Calculadora de Retención en la Fuente
+          </h1>
+          <p class="text-blue-200 text-sm mt-1 font-light">Multi-Ítem · Colombia · Año Fiscal 2026</p>
+        </div>
+        <div class="flex flex-col items-start sm:items-end gap-1">
+          <span class="uvt-badge px-3 py-1.5 rounded-full text-xs font-semibold shadow">
+            UVT 2026 = $52.374
+          </span>
+          <span class="text-white/50 text-xs">Decreto / Resolución DIAN 2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+
+    <!-- FORMULARIO DE INGRESO -->
+    <section class="card-glass rounded-2xl shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+        <h2 class="font-semibold text-slate-700 text-sm uppercase tracking-wide">Agregar ítem</h2>
+      </div>
+      <div class="p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+
+          <div class="lg:col-span-1">
+            <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Descripción</label>
+            <input id="inp-desc" type="text" placeholder="Ej: Servicio de auditoría"
+              class="input-modern w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-700 bg-slate-50 placeholder-slate-300"/>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Valor Base (antes IVA)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm pointer-events-none">$</span>
+              <input id="inp-valor" type="text" inputmode="numeric" placeholder="0"
+                class="input-modern w-full rounded-xl pl-7 pr-3.5 py-2.5 text-sm text-slate-700 bg-slate-50 placeholder-slate-300"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Concepto / Actividad</label>
+            <select id="inp-concepto" class="select-modern input-modern w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-700 bg-slate-50">
+              <option value="" disabled selected>Seleccione concepto…</option>
+            </select>
+          </div>
+
+          <div>
+            <button onclick="agregarItem()" class="btn-add w-full text-white font-semibold rounded-xl px-4 py-2.5 text-sm flex items-center justify-center gap-2 shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+              Agregar ítem
+            </button>
+          </div>
+        </div>
+        <p id="form-error" class="mt-3 text-red-500 text-xs font-medium hidden">⚠ Por favor completa todos los campos antes de agregar.</p>
+      </div>
+    </section>
+
+    <!-- TABLA DE ÍTEMS -->
+    <section class="card-glass rounded-2xl shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-blue-400 inline-block"></span>
+          <h2 class="font-semibold text-slate-700 text-sm uppercase tracking-wide">Ítems registrados</h2>
+          <span id="contador" class="ml-1 bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button onclick="limpiarTabla()" class="btn-clear text-white text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 shadow">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          Limpiar todo
+        </button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="w-full text-sm" style="min-width:780px">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200">
+              <th class="text-left px-4 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider w-8">#</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Descripción</th>
+              <th class="text-right px-4 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Valor Base</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Concepto</th>
+              <th class="text-center px-4 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Tarifa</th>
+              <th class="text-right px-4 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Retención</th>
+              <th class="text-center px-4 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Estado</th>
+              <th class="px-4 py-3 w-10"></th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body">
+            <!-- filas dinámicas -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Estado vacío -->
+      <div id="estado-vacio" class="flex flex-col items-center justify-center py-16 text-slate-300">
+        <svg class="w-14 h-14 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        <p class="font-medium text-sm">No hay ítems registrados</p>
+        <p class="text-xs mt-1">Agrega ítems usando el formulario de arriba</p>
+      </div>
+    </section>
+
+    <!-- RESUMEN TOTALIZADOR -->
+    <section id="resumen" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 fade-in">
+
+      <div class="card-glass rounded-2xl shadow-lg p-5 summary-card">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Total Bruto</p>
+        <p id="res-bruto" class="text-2xl font-bold text-slate-700">$0</p>
+        <p class="text-xs text-slate-400 mt-1">Suma de valores base ingresados</p>
+      </div>
+
+      <div class="card-glass rounded-2xl shadow-lg p-5 border-t-[3px] border-amber-400">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Total Retenciones</p>
+        <p id="res-retencion" class="text-2xl font-bold text-amber-600">$0</p>
+        <p class="text-xs text-slate-400 mt-1">Retenciones aplicadas (suma)</p>
+      </div>
+
+      <div class="card-glass rounded-2xl shadow-lg p-5 summary-net">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Total Neto a Pagar</p>
+        <p id="res-neto" class="text-2xl font-bold text-emerald-600">$0</p>
+        <p class="text-xs text-slate-400 mt-1">Bruto menos retenciones deducidas</p>
+      </div>
+
+    </section>
+
+    <!-- INFO CONCEPTOS -->
+    <section class="card-glass rounded-2xl shadow-xl overflow-hidden">
+      <button onclick="toggleInfo()" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+          <h2 class="font-semibold text-slate-700 text-sm uppercase tracking-wide">Tabla de referencia – Conceptos 2026</h2>
+        </div>
+        <svg id="info-arrow" class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div id="info-panel" class="hidden border-t border-slate-100 table-scroll">
+        <table class="w-full text-xs" style="min-width:620px">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200">
+              <th class="text-left px-4 py-2.5 font-semibold text-slate-500 uppercase tracking-wider">Concepto</th>
+              <th class="text-center px-4 py-2.5 font-semibold text-slate-500 uppercase tracking-wider">Base Mínima (UVT)</th>
+              <th class="text-right px-4 py-2.5 font-semibold text-slate-500 uppercase tracking-wider">Base Mínima ($)</th>
+              <th class="text-center px-4 py-2.5 font-semibold text-slate-500 uppercase tracking-wider">Tarifa</th>
+            </tr>
+          </thead>
+          <tbody id="info-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 pb-6">
+      Calculadora de uso referencial · Valores basados en UVT 2026 ($52.374) · Verifique con su asesor tributario
+    </footer>
+  </main>
+
+<script>
+  // ─── BASE DE DATOS DE CONCEPTOS 2026 ─────────────────────────────────────
+  const UVT = 52374;
+  const conceptos = [
+    { id: 'c1',  label: 'Compras generales (Declarantes)',              uvtMin: 27, baseMin: 27 * UVT, tarifa: 2.5  },
+    { id: 'c2',  label: 'Compras generales (No Declarantes)',           uvtMin: 27, baseMin: 27 * UVT, tarifa: 3.5  },
+    { id: 'c3',  label: 'Servicios generales (Declarantes)',            uvtMin: 4,  baseMin: 4  * UVT, tarifa: 4.0  },
+    { id: 'c4',  label: 'Servicios generales (No Declarantes)',         uvtMin: 4,  baseMin: 4  * UVT, tarifa: 6.0  },
+    { id: 'c5',  label: 'Honorarios y Comisiones (Pers. Jurídica)',     uvtMin: 0,  baseMin: 0,         tarifa: 11.0 },
+    { id: 'c6',  label: 'Honorarios y Comisiones (Pers. Nat. Decl.)',  uvtMin: 0,  baseMin: 0,         tarifa: 11.0 },
+    { id: 'c7',  label: 'Honorarios y Comisiones (Pers. Nat. No Decl.)',uvtMin: 0, baseMin: 0,         tarifa: 10.0 },
+    { id: 'c8',  label: 'Arrendamiento Bienes Inmuebles',               uvtMin: 27, baseMin: 27 * UVT, tarifa: 3.5  },
+    { id: 'c9',  label: 'Arrendamiento Bienes Muebles',                 uvtMin: 0,  baseMin: 0,         tarifa: 4.0  },
+    { id: 'c10', label: 'Transporte de Carga',                          uvtMin: 4,  baseMin: 4  * UVT, tarifa: 1.0  },
+    { id: 'c11', label: 'Transporte de Pasajeros',                      uvtMin: 27, baseMin: 27 * UVT, tarifa: 3.5  },
+  ];
+
+  let items = [];
+  let nextId = 1;
+
+  // ─── HELPERS ──────────────────────────────────────────────────────────────
+  const fmtCOP = v => {
+    const n = Math.round(v);
+    return '$' + n.toLocaleString('es-CO');
+  };
+
+  const parseMoney = str => {
+    const clean = str.replace(/[^0-9]/g, '');
+    return parseInt(clean || '0', 10);
+  };
+
+  const formatInput = input => {
+    const raw = parseMoney(input.value);
+    input.value = raw === 0 ? '' : raw.toLocaleString('es-CO');
+  };
+
+  // ─── POBLAR SELECT ────────────────────────────────────────────────────────
+  const sel = document.getElementById('inp-concepto');
+  conceptos.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.label;
+    sel.appendChild(opt);
+  });
+
+  // ─── POBLAR TABLA INFO ────────────────────────────────────────────────────
+  const infoBody = document.getElementById('info-body');
+  conceptos.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.className = 'hover:bg-slate-50';
+    tr.innerHTML = `
+      <td class="px-4 py-2.5 text-slate-600">${c.label}</td>
+      <td class="px-4 py-2.5 text-center text-slate-500">${c.uvtMin === 0 ? '—' : c.uvtMin + ' UVT'}</td>
+      <td class="px-4 py-2.5 text-right text-slate-600 font-medium">${c.baseMin === 0 ? '—' : fmtCOP(c.baseMin)}</td>
+      <td class="px-4 py-2.5 text-center font-semibold text-blue-700">${c.tarifa.toFixed(1)}%</td>
+    `;
+    infoBody.appendChild(tr);
+  });
+
+  // ─── EVENTOS DE INPUT ─────────────────────────────────────────────────────
+  document.getElementById('inp-valor').addEventListener('input', function() { formatInput(this); });
+  document.getElementById('inp-valor').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') agregarItem();
+  });
+  document.getElementById('inp-desc').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') agregarItem();
+  });
+
+  // ─── AGREGAR ÍTEM ─────────────────────────────────────────────────────────
+  function agregarItem() {
+    const desc = document.getElementById('inp-desc').value.trim();
+    const valorRaw = parseMoney(document.getElementById('inp-valor').value);
+    const conceptoId = document.getElementById('inp-concepto').value;
+    const errEl = document.getElementById('form-error');
+
+    if (!desc || valorRaw <= 0 || !conceptoId) {
+      errEl.classList.remove('hidden');
+      setTimeout(() => errEl.classList.add('hidden'), 3500);
+      return;
+    }
+    errEl.classList.add('hidden');
+
+    const concepto = conceptos.find(c => c.id === conceptoId);
+    const aplica = valorRaw >= concepto.baseMin;
+    const retencion = aplica ? Math.round(valorRaw * concepto.tarifa / 100) : 0;
+
+    items.push({ id: nextId++, desc, valor: valorRaw, concepto, aplica, retencion });
+
+    // Reset form
+    document.getElementById('inp-desc').value = '';
+    document.getElementById('inp-valor').value = '';
+    document.getElementById('inp-concepto').value = '';
+
+    renderTabla();
+    document.getElementById('inp-desc').focus();
+  }
+
+  // ─── ELIMINAR ÍTEM ────────────────────────────────────────────────────────
+  function eliminarItem(id) {
+    items = items.filter(i => i.id !== id);
+    renderTabla();
+  }
+
+  // ─── LIMPIAR TODO ─────────────────────────────────────────────────────────
+  function limpiarTabla() {
+    if (items.length === 0) return;
+    if (!confirm('¿Deseas eliminar todos los ítems registrados?')) return;
+    items = [];
+    nextId = 1;
+    renderTabla();
+  }
+
+  // ─── RENDER ───────────────────────────────────────────────────────────────
+  function renderTabla() {
+    const tbody = document.getElementById('tabla-body');
+    const vacio = document.getElementById('estado-vacio');
+    const resumen = document.getElementById('resumen');
+    const contador = document.getElementById('contador');
+
+    tbody.innerHTML = '';
+    contador.textContent = items.length;
+
+    if (items.length === 0) {
+      vacio.classList.remove('hidden');
+      resumen.classList.add('hidden');
+      return;
+    }
+
+    vacio.classList.add('hidden');
+    resumen.classList.remove('hidden');
+
+    let totalBruto = 0, totalRet = 0;
+
+    items.forEach((item, idx) => {
+      totalBruto += item.valor;
+      totalRet += item.retencion;
+
+      const tr = document.createElement('tr');
+      tr.className = `fade-in border-b border-slate-100 ${item.aplica ? 'row-ok' : 'row-na'}`;
+
+      const tagHtml = item.aplica
+        ? `<span class="tag-aplica text-xs font-semibold px-2 py-0.5 rounded-full">✓ Aplica</span>`
+        : `<span class="tag-noaplica text-xs font-medium px-2 py-0.5 rounded-full">No aplica · base insuficiente</span>`;
+
+      const retHtml = item.aplica
+        ? `<span class="font-semibold text-amber-600">${fmtCOP(item.retencion)}</span>`
+        : `<span class="text-slate-300 text-xs">$0</span>`;
+
+      tr.innerHTML = `
+        <td class="px-4 py-3 text-slate-400 text-xs font-mono">${String(idx+1).padStart(2,'0')}</td>
+        <td class="px-4 py-3 text-slate-700 font-medium max-w-[160px] truncate" title="${item.desc}">${item.desc}</td>
+        <td class="px-4 py-3 text-right text-slate-600 font-medium tabular-nums">${fmtCOP(item.valor)}</td>
+        <td class="px-4 py-3 text-slate-500 text-xs max-w-[180px]">
+          <span title="${item.concepto.label}" class="line-clamp-2 leading-tight">${item.concepto.label}</span>
+        </td>
+        <td class="px-4 py-3 text-center">
+          <span class="inline-block bg-blue-50 text-blue-700 font-bold text-xs px-2 py-0.5 rounded-full">${item.concepto.tarifa.toFixed(1)}%</span>
+        </td>
+        <td class="px-4 py-3 text-right tabular-nums">${retHtml}</td>
+        <td class="px-4 py-3 text-center">${tagHtml}</td>
+        <td class="px-4 py-3 text-center">
+          <button onclick="eliminarItem(${item.id})" class="btn-delete text-slate-300 hover:text-red-400 p-1 rounded-lg hover:bg-red-50" title="Eliminar ítem">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Fila de totales en tabla
+    const trTot = document.createElement('tr');
+    trTot.className = 'bg-slate-50 font-semibold';
+    trTot.innerHTML = `
+      <td colspan="2" class="px-4 py-3 text-right text-slate-500 text-xs uppercase tracking-wide">Totales</td>
+      <td class="px-4 py-3 text-right text-slate-700 tabular-nums">${fmtCOP(totalBruto)}</td>
+      <td colspan="2" class="px-4 py-3"></td>
+      <td class="px-4 py-3 text-right text-amber-600 tabular-nums">${fmtCOP(totalRet)}</td>
+      <td colspan="2" class="px-4 py-3"></td>
+    `;
+    tbody.appendChild(trTot);
+
+    // Actualizar tarjetas resumen
+    document.getElementById('res-bruto').textContent = fmtCOP(totalBruto);
+    document.getElementById('res-retencion').textContent = fmtCOP(totalRet);
+    document.getElementById('res-neto').textContent = fmtCOP(totalBruto - totalRet);
+  }
+
+  // ─── TOGGLE INFO ──────────────────────────────────────────────────────────
+  function toggleInfo() {
+    const panel = document.getElementById('info-panel');
+    const arrow = document.getElementById('info-arrow');
+    panel.classList.toggle('hidden');
+    arrow.style.transform = panel.classList.contains('hidden') ? '' : 'rotate(180deg)';
+  }
+
+  // Render inicial
+  renderTabla();
+</script>
+</body>
+</html>
